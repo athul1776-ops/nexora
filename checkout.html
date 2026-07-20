@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXORA — Checkout">
+  <title>Checkout — NEXORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-weight='bold'>N</text></svg>">
+</head>
+<body>
+  <div class="page">
+    <div id="nav-container"></div>
+    <main class="page__content">
+      <div class="checkout">
+        <div class="container">
+          <h1 style="font-family:var(--font-display); font-size:var(--text-4xl); font-weight:var(--weight-bold); margin-bottom:var(--space-8);">Checkout</h1>
+
+          <div class="checkout__steps" id="checkout-steps">
+            <div class="checkout__step active" data-step="1">
+              <span class="checkout__step-number">1</span>
+              <span>Shipping</span>
+            </div>
+            <div class="checkout__step-divider"></div>
+            <div class="checkout__step" data-step="2">
+              <span class="checkout__step-number">2</span>
+              <span>Payment</span>
+            </div>
+            <div class="checkout__step-divider"></div>
+            <div class="checkout__step" data-step="3">
+              <span class="checkout__step-number">3</span>
+              <span>Review</span>
+            </div>
+          </div>
+
+          <div class="checkout__grid">
+            <div id="checkout-form-area">
+              <!-- Step 1: Shipping -->
+              <div class="checkout__section" id="step-1">
+                <h2 class="checkout__section-title">Shipping Information</h2>
+                <form id="shipping-form">
+                  <div class="form-group">
+                    <label class="form-label" for="ship-name">Full Name *</label>
+                    <input type="text" class="form-input" id="ship-name" required placeholder="Enter your full name">
+                  </div>
+                  <div class="checkout__form-row">
+                    <div class="form-group">
+                      <label class="form-label" for="ship-email">Email *</label>
+                      <input type="email" class="form-input" id="ship-email" required placeholder="name@email.com">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="ship-phone">Mobile Number *</label>
+                      <div style="display:flex; gap:8px; align-items:center;">
+                        <span style="font-weight:var(--weight-semibold); padding:12px; background:var(--color-bg); border:1px solid var(--color-border); border-radius:var(--radius-sm); user-select:none;">+91</span>
+                        <input type="tel" class="form-input" id="ship-phone" required placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9" inputmode="tel">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="checkout__form-row">
+                    <div class="form-group">
+                      <label class="form-label" for="ship-house">House / Flat / Block No. *</label>
+                      <input type="text" class="form-input" id="ship-house" required placeholder="Flat, House No., Building Name">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="ship-street">Street / Area / Colony *</label>
+                      <input type="text" class="form-input" id="ship-street" required placeholder="Colony, Street, Sector, Road">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="ship-landmark">Landmark</label>
+                    <input type="text" class="form-input" id="ship-landmark" placeholder="E.g. Near Apollo Hospital (Optional)">
+                  </div>
+                  <div class="checkout__form-row">
+                    <div class="form-group">
+                      <label class="form-label" for="ship-city">City *</label>
+                      <input type="text" class="form-input" id="ship-city" required placeholder="City name">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="ship-district">District *</label>
+                      <input type="text" class="form-input" id="ship-district" required placeholder="District name">
+                    </div>
+                  </div>
+                  <div class="checkout__form-row">
+                    <div class="form-group">
+                      <label class="form-label" for="ship-state">State *</label>
+                      <select class="form-select" id="ship-state" required></select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="ship-zip">PIN Code *</label>
+                      <input type="text" class="form-input" id="ship-zip" required placeholder="6-digit Indian PIN code" pattern="[1-9][0-9]{5}" title="Enter a valid 6-digit Indian PIN code" inputmode="numeric">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="ship-gstin">GSTIN Number (Optional)</label>
+                    <input type="text" class="form-input" id="ship-gstin" placeholder="E.g. 29AAAAA0000A1Z0" pattern="[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}" title="Enter a valid 15-character GSTIN format">
+                  </div>
+                  <div style="display:flex; gap:var(--space-3); margin-top:var(--space-4);">
+                    <a href="cart.html" class="btn btn--ghost">${Utils.Icons.chevronLeft} Back to Cart</a>
+                    <button type="submit" class="btn btn--primary btn-ripple" style="margin-left:auto;">Continue to Payment</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Step 2: Payment -->
+              <div class="checkout__section" id="step-2" style="display:none;">
+                <h2 class="checkout__section-title">Select Payment Method</h2>
+                <form id="payment-form">
+                  <div style="display:flex; flex-direction:column; gap:16px; margin-bottom:24px;">
+                    <!-- UPI -->
+                    <label class="form-radio" style="padding:16px; border:1px solid var(--color-border); border-radius:var(--radius-sm); background:var(--color-white); width:100%; display:flex; align-items:flex-start; gap:12px;">
+                      <input type="radio" name="payment-method" value="UPI" checked onclick="togglePaymentFields('upi')">
+                      <div style="flex:1; margin-top:-2px;">
+                        <span style="font-weight:var(--weight-semibold); display:block; margin-bottom:4px;">UPI (Instant Transfer)</span>
+                        <span style="font-size:var(--text-xs); color:var(--color-text-secondary); display:block; margin-bottom:12px;">Pay via Google Pay, PhonePe, Paytm, or BHIM</span>
+                        <div id="upi-input-container" style="display:block;">
+                          <label class="form-label" for="upi-id" style="font-size:var(--text-xs);">Enter UPI ID / VPA *</label>
+                          <input type="text" class="form-input" id="upi-id" placeholder="username@upi" required pattern="[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}" title="Enter a valid VPA format like user@upi">
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Cards -->
+                    <label class="form-radio" style="padding:16px; border:1px solid var(--color-border); border-radius:var(--radius-sm); background:var(--color-white); width:100%; display:flex; align-items:flex-start; gap:12px;">
+                      <input type="radio" name="payment-method" value="Card" onclick="togglePaymentFields('card')">
+                      <div style="flex:1; margin-top:-2px;">
+                        <span style="font-weight:var(--weight-semibold); display:block; margin-bottom:4px;">Credit / Debit Card</span>
+                        <span style="font-size:var(--text-xs); color:var(--color-text-secondary); display:block; margin-bottom:12px;">Visa, MasterCard, RuPay, Diners Club, Amex</span>
+                        <div id="card-input-container" style="display:none;">
+                          <div class="form-group">
+                            <label class="form-label" for="card-number" style="font-size:var(--text-xs);">Card Number *</label>
+                            <input type="text" class="form-input" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric">
+                          </div>
+                          <div class="form-group">
+                            <label class="form-label" for="card-name" style="font-size:var(--text-xs);">Name on Card *</label>
+                            <input type="text" class="form-input" id="card-name">
+                          </div>
+                          <div class="checkout__form-row" style="margin-bottom:0;">
+                            <div class="form-group" style="margin-bottom:0;">
+                              <label class="form-label" for="card-expiry" style="font-size:var(--text-xs);">Expiry Date *</label>
+                              <input type="text" class="form-input" id="card-expiry" placeholder="MM/YY" maxlength="5" inputmode="numeric">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                              <label class="form-label" for="card-cvc" style="font-size:var(--text-xs);">CVV *</label>
+                              <input type="text" class="form-input" id="card-cvc" placeholder="123" maxlength="4" inputmode="numeric">
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Net Banking -->
+                    <label class="form-radio" style="padding:16px; border:1px solid var(--color-border); border-radius:var(--radius-sm); background:var(--color-white); width:100%; display:flex; align-items:flex-start; gap:12px;">
+                      <input type="radio" name="payment-method" value="NetBanking" onclick="togglePaymentFields('netbanking')">
+                      <div style="flex:1; margin-top:-2px;">
+                        <span style="font-weight:var(--weight-semibold); display:block; margin-bottom:4px;">Net Banking</span>
+                        <span style="font-size:var(--text-xs); color:var(--color-text-secondary); display:block; margin-bottom:12px;">Secure transfer from major Indian banks</span>
+                        <div id="netbanking-input-container" style="display:none;">
+                          <label class="form-label" for="netbanking-bank" style="font-size:var(--text-xs);">Select Bank *</label>
+                          <select class="form-select" id="netbanking-bank">
+                            <option value="">Choose your bank</option>
+                            <option value="SBI">State Bank of India (SBI)</option>
+                            <option value="HDFC">HDFC Bank</option>
+                            <option value="ICICI">ICICI Bank</option>
+                            <option value="Axis">Axis Bank</option>
+                            <option value="Kotak">Kotak Mahindra Bank</option>
+                            <option value="PNB">Punjab National Bank</option>
+                          </select>
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Razorpay Simulated -->
+                    <label class="form-radio" style="padding:16px; border:1px solid var(--color-border); border-radius:var(--radius-sm); background:var(--color-white); width:100%; display:flex; align-items:flex-start; gap:12px;">
+                      <input type="radio" name="payment-method" value="Razorpay" onclick="togglePaymentFields('razorpay')">
+                      <div style="flex:1; margin-top:-2px;">
+                        <span style="font-weight:var(--weight-semibold); display:block; margin-bottom:4px;">Razorpay Secure Checkout</span>
+                        <span style="font-size:var(--text-xs); color:var(--color-text-secondary);">Direct gateway payment including all cards, UPI, & Netbanking</span>
+                      </div>
+                    </label>
+
+                    <!-- Cash on Delivery -->
+                    <label class="form-radio" style="padding:16px; border:1px solid var(--color-border); border-radius:var(--radius-sm); background:var(--color-white); width:100%; display:flex; align-items:flex-start; gap:12px;">
+                      <input type="radio" name="payment-method" value="COD" onclick="togglePaymentFields('cod')">
+                      <div style="flex:1; margin-top:-2px;">
+                        <span style="font-weight:var(--weight-semibold); display:block; margin-bottom:4px;">Cash on Delivery (COD)</span>
+                        <span style="font-size:var(--text-xs); color:var(--color-text-secondary);">Pay in cash at delivery (₹50 convenience fee applies)</span>
+                      </div>
+                    </label>
+                  </div>
+
+                  <p style="font-size:var(--text-xs); color:var(--color-text-tertiary); display:flex; align-items:center; gap:var(--space-2); margin-bottom:var(--space-4);">
+                    ${Utils.Icons.shield} This is a sandbox demonstration checkout localized for India.
+                  </p>
+                  <div style="display:flex; gap:var(--space-3); margin-top:var(--space-4);">
+                    <button type="button" class="btn btn--ghost" onclick="goToStep(1)">${Utils.Icons.chevronLeft} Back</button>
+                    <button type="submit" class="btn btn--primary btn-ripple" style="margin-left:auto;">Review Order</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Step 3: Review -->
+              <div class="checkout__section" id="step-3" style="display:none;">
+                <h2 class="checkout__section-title">Review Your Order</h2>
+                <div id="review-content"></div>
+                <div style="display:flex; gap:var(--space-3); margin-top:var(--space-6);">
+                  <button class="btn btn--ghost" onclick="goToStep(2)">${Utils.Icons.chevronLeft} Back</button>
+                  <button class="btn btn--primary btn--lg btn-ripple" style="margin-left:auto;" onclick="placeOrder()">Place Order</button>
+                </div>
+              </div>
+
+              <!-- Confirmation -->
+              <div class="checkout__section" id="step-confirm" style="display:none;">
+                <div style="text-align:center; padding:var(--space-16) 0;">
+                  <div style="width:64px; height:64px; border-radius:50%; background:var(--color-success-bg); color:var(--color-success); display:flex; align-items:center; justify-content:center; margin:0 auto var(--space-6);">
+                    ${Utils.Icons.check}
+                  </div>
+                  <h2 style="font-family:var(--font-display); font-size:var(--text-3xl); margin-bottom:var(--space-3);">Order Confirmed!</h2>
+                  <p style="color:var(--color-text-secondary); margin-bottom:var(--space-2);">Thank you for your purchase.</p>
+                  <p style="font-size:var(--text-lg); font-weight:var(--weight-semibold); margin-bottom:var(--space-8);" id="confirm-order-id"></p>
+                  <div style="display:flex; gap:var(--space-3); justify-content:center;">
+                    <a href="orders.html" class="btn btn--secondary">View Orders</a>
+                    <a href="shop.html" class="btn btn--primary btn-ripple">Continue Shopping</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="order-summary" id="checkout-summary">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="footer-container"></div>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    let currentStep = 1;
+    let shippingData = {};
+    let paymentData = { method: 'UPI' };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (Store.getCartCount() === 0) {
+        document.getElementById('checkout-form-area').innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state__icon">${Utils.Icons.cart}</div>
+            <h2 class="empty-state__title">Your cart is empty</h2>
+            <p class="empty-state__description">Add some items before checkout.</p>
+            <a href="shop.html" class="btn btn--primary">Shop Now</a>
+          </div>
+        `;
+        document.getElementById('checkout-summary').style.display = 'none';
+        return;
+      }
+
+      // Populate Indian states dropdown
+      const stateSelect = document.getElementById('ship-state');
+      if (stateSelect) {
+        stateSelect.innerHTML = '<option value="" disabled selected>Select State *</option>' + 
+          Utils.STATES.map(s => `<option value="${s}">${s}</option>`).join('');
+      }
+
+      renderCheckoutSummary();
+      setupForms();
+
+      // Pre-fill if logged in
+      const user = Store.getUser();
+      if (user) {
+        const emailInput = document.getElementById('ship-email');
+        if (emailInput) emailInput.value = user.email;
+        const nameInput = document.getElementById('ship-name');
+        if (nameInput) nameInput.value = user.name || '';
+      }
+    });
+
+    function renderCheckoutSummary() {
+      const items = Store.getCartItems();
+      const subtotal = Store.getCartTotal();
+      const coupon = Store.getAppliedCoupon();
+      let discount = coupon ? calculateDiscount(coupon, subtotal) : 0;
+      
+      // COD extra charge check
+      let codFee = paymentData.method === 'COD' ? 50 : 0;
+      let shipping = subtotal >= 8000 ? 0 : 150;
+      if (coupon && coupon.type === 'freeshipping') shipping = 0;
+      
+      const baseTotal = subtotal - discount;
+      const total = baseTotal + shipping + codFee;
+
+      // GST calculations (18% inclusive)
+      const gstTotal = Math.round(baseTotal * 18 / 118);
+      const state = shippingData.state || '';
+      const isKarnataka = state.toLowerCase().includes('karnataka');
+      const cgst = isKarnataka ? Math.round(gstTotal / 2) : 0;
+      const sgst = isKarnataka ? Math.round(gstTotal / 2) : 0;
+      const igst = !isKarnataka ? gstTotal : 0;
+
+      document.getElementById('checkout-summary').innerHTML = `
+        <h2 class="order-summary__title">Your Order</h2>
+        ${items.map(item => {
+          let itemImg = item.product.images[0];
+          if (item.color && item.product.colors) {
+            const variant = item.product.colors.find(c => c.name === item.color);
+            if (variant && variant.images) {
+              itemImg = variant.images[0];
+            }
+          }
+          return `
+            <div style="display:flex; gap:12px; margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--color-border-light);">
+              <div style="width:60px; height:72px; border-radius:4px; overflow:hidden; background:var(--color-bg); flex-shrink:0;">
+                <img src="${itemImg}" alt="${item.product.name}" style="width:100%; height:100%; object-fit:cover;">
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:var(--text-sm); font-weight:var(--weight-medium);">${item.product.name}</div>
+                <div style="font-size:var(--text-xs); color:var(--color-text-tertiary);">Qty: ${item.quantity}${item.size ? ` · ${item.size}` : ''}${item.color ? ` · ${item.color}` : ''}</div>
+              </div>
+              <div style="font-size:var(--text-sm); font-weight:var(--weight-medium);">${Utils.formatPrice(item.product.price * item.quantity)}</div>
+            </div>
+          `;
+        }).join('')}
+        <div class="order-summary__row" style="margin-top:var(--space-4);">
+          <span class="order-summary__label">Subtotal (incl. GST)</span>
+          <span class="order-summary__value">${Utils.formatPrice(subtotal)}</span>
+        </div>
+        ${coupon ? `
+        <div class="order-summary__row">
+          <span class="order-summary__label">Discount</span>
+          <span class="order-summary__value order-summary__discount">-${Utils.formatPrice(discount)}</span>
+        </div>
+        ` : ''}
+        
+        <!-- GST Tax breakdown -->
+        <div style="padding: 8px 12px; background: var(--color-bg); border-radius: var(--radius-sm); margin-bottom: 12px; font-size: var(--text-xs); display:flex; flex-direction:column; gap:4px;">
+          <div style="display:flex; justify-content:space-between; color:var(--color-text-secondary);">
+            <span>GST Rate</span>
+            <span>18% (Inclusive)</span>
+          </div>
+          ${isKarnataka ? `
+            <div style="display:flex; justify-content:space-between; color:var(--color-text-tertiary);">
+              <span>CGST (9%)</span>
+              <span>${Utils.formatPrice(cgst)}</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; color:var(--color-text-tertiary);">
+              <span>SGST (9%)</span>
+              <span>${Utils.formatPrice(sgst)}</span>
+            </div>
+          ` : `
+            <div style="display:flex; justify-content:space-between; color:var(--color-text-tertiary);">
+              <span>IGST (18%)</span>
+              <span>${Utils.formatPrice(igst)}</span>
+            </div>
+          `}
+        </div>
+
+        <div class="order-summary__row">
+          <span class="order-summary__label">Shipping Courier Fee</span>
+          <span class="order-summary__value">${shipping === 0 ? 'Free' : Utils.formatPrice(shipping)}</span>
+        </div>
+        ${codFee > 0 ? `
+        <div class="order-summary__row">
+          <span class="order-summary__label">COD Convenience Fee</span>
+          <span class="order-summary__value">${Utils.formatPrice(codFee)}</span>
+        </div>
+        ` : ''}
+        <div class="order-summary__row order-summary__row--total">
+          <span>Total Payable</span>
+          <span>${Utils.formatPrice(total)}</span>
+        </div>
+      `;
+    }
+
+    function togglePaymentFields(method) {
+      document.getElementById('upi-input-container').style.display = method === 'upi' ? 'block' : 'none';
+      document.getElementById('card-input-container').style.display = method === 'card' ? 'block' : 'none';
+      document.getElementById('netbanking-input-container').style.display = method === 'netbanking' ? 'block' : 'none';
+      
+      // Require values based on visibility
+      document.getElementById('upi-id').required = method === 'upi';
+      document.getElementById('card-number').required = method === 'card';
+      document.getElementById('card-name').required = method === 'card';
+      document.getElementById('card-expiry').required = method === 'card';
+      document.getElementById('card-cvc').required = method === 'card';
+      document.getElementById('netbanking-bank').required = method === 'netbanking';
+
+      paymentData.method = method.toUpperCase();
+      renderCheckoutSummary();
+    }
+
+    function setupForms() {
+      document.getElementById('shipping-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Pincode validation
+        const pin = document.getElementById('ship-zip').value;
+        if (!Utils.validatePinCode(pin)) {
+          Components.showToast('Please enter a valid 6-digit Indian PIN Code', 'error');
+          return;
+        }
+
+        shippingData = {
+          name: document.getElementById('ship-name').value,
+          firstName: document.getElementById('ship-name').value.split(' ')[0],
+          lastName: document.getElementById('ship-name').value.split(' ').slice(1).join(' '),
+          email: document.getElementById('ship-email').value,
+          phone: document.getElementById('ship-phone').value,
+          address: `${document.getElementById('ship-house').value}, ${document.getElementById('ship-street').value}`,
+          landmark: document.getElementById('ship-landmark').value,
+          city: document.getElementById('ship-city').value,
+          district: document.getElementById('ship-district').value,
+          state: document.getElementById('ship-state').value,
+          zip: pin,
+          gstin: document.getElementById('ship-gstin').value
+        };
+
+        goToStep(2);
+        renderCheckoutSummary(); // update GST state based on shipping state
+      });
+
+      document.getElementById('payment-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const method = paymentData.method.toLowerCase();
+        if (method === 'upi') {
+          paymentData.upiId = document.getElementById('upi-id').value;
+        } else if (method === 'card') {
+          paymentData.cardNumber = document.getElementById('card-number').value.replace(/\s/g, '');
+          paymentData.cardName = document.getElementById('card-name').value;
+          paymentData.expiry = document.getElementById('card-expiry').value;
+          paymentData.cvc = document.getElementById('card-cvc').value;
+        } else if (method === 'netbanking') {
+          paymentData.bank = document.getElementById('netbanking-bank').value;
+        }
+
+        renderReview();
+        goToStep(3);
+      });
+
+      // Card number formatting
+      const cardNum = document.getElementById('card-number');
+      if (cardNum) {
+        cardNum.addEventListener('input', (e) => {
+          let val = e.target.value.replace(/\D/g, '').substring(0, 16);
+          val = val.replace(/(\d{4})(?=\d)/g, '$1 ');
+          e.target.value = val;
+        });
+      }
+
+      // Expiry formatting
+      const cardExp = document.getElementById('card-expiry');
+      if (cardExp) {
+        cardExp.addEventListener('input', (e) => {
+          let val = e.target.value.replace(/\D/g, '').substring(0, 4);
+          if (val.length > 2) val = val.substring(0, 2) + '/' + val.substring(2);
+          e.target.value = val;
+        });
+      }
+    }
+
+    function goToStep(step) {
+      currentStep = step;
+      // Hide all steps
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById(`step-${i}`).style.display = i === step ? '' : 'none';
+      }
+      // Update step indicators
+      document.querySelectorAll('.checkout__step').forEach(el => {
+        const s = parseInt(el.dataset.step);
+        el.classList.remove('active', 'completed');
+        if (s < step) el.classList.add('completed');
+        if (s === step) el.classList.add('active');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderReview() {
+      const items = Store.getCartItems();
+      
+      let paymentText = '';
+      if (paymentData.method === 'UPI') {
+        paymentText = `UPI Instant Payment via <strong>${paymentData.upiId}</strong>`;
+      } else if (paymentData.method === 'CARD') {
+        paymentText = `Credit/Debit Card ending in <strong>${paymentData.cardNumber.slice(-4)}</strong>`;
+      } else if (paymentData.method === 'NETBANKING') {
+        paymentText = `Net Banking: <strong>${paymentData.bank}</strong>`;
+      } else if (paymentData.method === 'RAZORPAY') {
+        paymentText = `Secure online checkout via <strong>Razorpay</strong>`;
+      } else if (paymentData.method === 'COD') {
+        paymentText = `<strong>Cash on Delivery (COD)</strong> (Convenience fee applicable)`;
+      }
+
+      document.getElementById('review-content').innerHTML = `
+        <div style="background:var(--color-bg); padding:var(--space-6); border-radius:var(--radius-sm); margin-bottom:var(--space-6);">
+          <h3 style="font-size:var(--text-base); font-weight:var(--weight-semibold); margin-bottom:var(--space-4);">Delivery Address</h3>
+          <p style="color:var(--color-text-secondary); font-size:var(--text-sm); line-height:var(--leading-relaxed);">
+            <strong>${shippingData.name}</strong><br>
+            ${shippingData.address}<br>
+            ${shippingData.landmark ? 'Landmark: ' + shippingData.landmark + '<br>' : ''}
+            ${shippingData.city}, ${shippingData.district}, ${shippingData.state} - ${shippingData.zip}<br>
+            Mobile: +91 ${shippingData.phone}<br>
+            ${shippingData.gstin ? '<strong>GSTIN:</strong> ' + shippingData.gstin : ''}
+          </p>
+        </div>
+        <div style="background:var(--color-bg); padding:var(--space-6); border-radius:var(--radius-sm); margin-bottom:var(--space-6);">
+          <h3 style="font-size:var(--text-base); font-weight:var(--weight-semibold); margin-bottom:var(--space-4);">Payment Details</h3>
+          <p style="color:var(--color-text-secondary); font-size:var(--text-sm); line-height:1.6;">
+            ${paymentText}
+          </p>
+        </div>
+        <h3 style="font-size:var(--text-base); font-weight:var(--weight-semibold); margin-bottom:var(--space-4);">Items (${items.length})</h3>
+        ${items.map(item => {
+          let itemImg = item.product.images[0];
+          if (item.color && item.product.colors) {
+            const variant = item.product.colors.find(c => c.name === item.color);
+            if (variant && variant.images) {
+              itemImg = variant.images[0];
+            }
+          }
+          return `
+            <div style="display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--color-border-light);">
+              <div style="width:48px; height:60px; border-radius:4px; overflow:hidden; background:var(--color-bg); flex-shrink:0;">
+                <img src="${itemImg}" style="width:100%;height:100%;object-fit:cover;">
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:var(--text-sm); font-weight:var(--weight-medium);">${item.product.name}</div>
+                <div style="font-size:var(--text-xs); color:var(--color-text-tertiary);">Qty: ${item.quantity}${item.size ? ` · Size: ${item.size}` : ''}${item.color ? ` · Color: ${item.color}` : ''}</div>
+              </div>
+              <div style="font-weight:var(--weight-medium);">${Utils.formatPrice(item.product.price * item.quantity)}</div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function placeOrder() {
+      const order = Store.createOrder(shippingData, paymentData);
+
+      // Show confirmation
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById(`step-${i}`).style.display = 'none';
+      }
+      document.getElementById('step-confirm').style.display = '';
+      document.getElementById('confirm-order-id').textContent = `Order #${order.id}`;
+      document.getElementById('checkout-summary').style.display = 'none';
+      document.querySelector('.checkout__steps').style.display = 'none';
+
+      Components.showToast('Order placed successfully!', 'success', 5000);
+      refreshNav();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXORA — Your Shopping Cart">
+  <title>Cart — NEXORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-weight='bold'>N</text></svg>">
+</head>
+<body>
+  <div class="page">
+    <div id="nav-container"></div>
+    <main class="page__content">
+      <div class="cart-page">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="breadcrumbs__separator">/</span>
+            <span class="breadcrumbs__current">Cart</span>
+          </nav>
+          <h1 class="cart-page__title">Shopping Cart</h1>
+          <div id="cart-page-content"></div>
+        </div>
+      </div>
+    </main>
+    <div id="footer-container"></div>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', renderCartPage);
+
+    function renderCartPage() {
+      const container = document.getElementById('cart-page-content');
+      const items = Store.getCartItems();
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state__icon">${Utils.Icons.cart}</div>
+            <h2 class="empty-state__title">Your cart is empty</h2>
+            <p class="empty-state__description">Looks like you haven't added anything to your cart yet. Explore our collection to find something you love.</p>
+            <a href="shop.html" class="btn btn--primary btn-ripple">Start Shopping</a>
+          </div>
+        `;
+        return;
+      }
+
+      const subtotal = Store.getCartTotal();
+      const coupon = Store.getAppliedCoupon();
+      let discount = coupon ? calculateDiscount(coupon, subtotal) : 0;
+      let shipping = subtotal >= 8000 ? 0 : 150;
+      if (coupon && coupon.type === 'freeshipping') shipping = 0;
+      const total = subtotal - discount + shipping;
+
+      container.innerHTML = `
+        <div class="cart-page__grid">
+          <div>
+            <div class="cart-page__items">
+              <div class="cart-page__header">
+                <span>Product</span>
+                <span>Price</span>
+                <span>Quantity</span>
+                <span>Total</span>
+                <span></span>
+              </div>
+              ${items.map(item => {
+                let itemImg = item.product.images[0];
+                if (item.color && item.product.colors) {
+                  const variant = item.product.colors.find(c => c.name === item.color);
+                  if (variant && variant.images) {
+                    itemImg = variant.images[0];
+                  }
+                }
+                return `
+                  <div class="cart-page-item" data-product-id="${item.productId}">
+                    <div class="cart-page-item__product">
+                      <a href="product.html?id=${item.productId}" class="cart-page-item__image">
+                        <img src="${itemImg}" alt="${item.product.name}">
+                      </a>
+                      <div>
+                        <a href="product.html?id=${item.productId}" class="cart-page-item__name">${item.product.name}</a>
+                        <div class="cart-page-item__variant">
+                          ${item.size ? `Size: ${item.size}` : ''}${item.size && item.color ? ' / ' : ''}${item.color ? `Color: ${item.color}` : ''}
+                        </div>
+                      </div>
+                    </div>
+                `;
+              }).join('')}
+                  <div class="cart-page-item__price">${Utils.formatPrice(item.product.price)}</div>
+                  <div>
+                    <div class="quantity-selector">
+                      <button class="quantity-selector__btn" onclick="updateCartPageQty('${item.productId}', ${item.quantity - 1}, '${item.size}', '${item.color}')" ${item.quantity <= 1 ? 'disabled' : ''}>${Utils.Icons.minus}</button>
+                      <span class="quantity-selector__value">${item.quantity}</span>
+                      <button class="quantity-selector__btn" onclick="updateCartPageQty('${item.productId}', ${item.quantity + 1}, '${item.size}', '${item.color}')">${Utils.Icons.plus}</button>
+                    </div>
+                  </div>
+                  <div class="cart-page-item__total">${Utils.formatPrice(item.product.price * item.quantity)}</div>
+                  <button class="cart-page-item__remove" onclick="removeCartPageItem('${item.productId}', '${item.size}', '${item.color}')" aria-label="Remove item">
+                    ${Utils.Icons.trash}
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top: var(--space-6); flex-wrap:wrap; gap:var(--space-4);">
+              <a href="shop.html" class="btn btn--ghost">${Utils.Icons.chevronLeft} Continue Shopping</a>
+              <button class="btn btn--ghost" onclick="clearCartPage()" style="color:var(--color-error);">Clear Cart</button>
+            </div>
+          </div>
+
+          <div class="order-summary">
+            <h2 class="order-summary__title">Order Summary</h2>
+            <div class="order-summary__row">
+              <span class="order-summary__label">Subtotal (incl. GST)</span>
+              <span class="order-summary__value">${Utils.formatPrice(subtotal)}</span>
+            </div>
+            ${coupon ? `
+            <div class="order-summary__row">
+              <span class="order-summary__label">Discount (${coupon.code})</span>
+              <span class="order-summary__value order-summary__discount">-${Utils.formatPrice(discount)}</span>
+            </div>
+            ` : ''}
+            <div class="order-summary__row">
+              <span class="order-summary__label">Shipping</span>
+              <span class="order-summary__value">${shipping === 0 ? 'Free' : Utils.formatPrice(shipping)}</span>
+            </div>
+            ${subtotal < 8000 && shipping > 0 ? `
+            <p style="font-size:var(--text-xs); color:var(--color-text-tertiary); margin-top: var(--space-1);">Add ${Utils.formatPrice(8000 - subtotal)} more for free shipping</p>
+            ` : ''}
+
+            <div class="order-summary__coupon">
+              <input type="text" class="order-summary__coupon-input form-input" placeholder="Coupon code" id="coupon-input" style="padding:8px 12px;">
+              <button class="btn btn--secondary btn--sm" onclick="applyCartCoupon()">Apply</button>
+            </div>
+            ${coupon ? `
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:var(--space-4);">
+              <span class="tag tag--active">
+                ${coupon.code}
+                <button class="tag__remove" onclick="removeCouponFromCart()">${Utils.Icons.close}</button>
+              </span>
+              <span class="text-sm text-success">${coupon.description}</span>
+            </div>
+            ` : ''}
+            <p id="coupon-error" style="font-size:var(--text-xs); color:var(--color-error); margin-bottom:var(--space-4); display:none;"></p>
+
+            <div class="order-summary__row order-summary__row--total">
+              <span>Total</span>
+              <span>${Utils.formatPrice(total)}</span>
+            </div>
+            <a href="checkout.html" class="btn btn--primary btn--full btn-ripple" style="margin-top: var(--space-6);">Proceed to Checkout</a>
+            <div style="display:flex; align-items:center; justify-content:center; gap:var(--space-2); margin-top: var(--space-4); color:var(--color-text-tertiary); font-size:var(--text-xs);">
+              ${Utils.Icons.shield}
+              <span>Secure checkout with SSL encryption</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateCartPageQty(productId, qty, size, color) {
+      if (qty < 1) {
+        removeCartPageItem(productId, size, color);
+        return;
+      }
+      Store.updateCartQuantity(productId, qty, size, color);
+      renderCartPage();
+      refreshNav();
+    }
+
+    function removeCartPageItem(productId, size, color) {
+      Store.removeFromCart(productId, size, color);
+      Components.showToast('Item removed from cart', 'info');
+      renderCartPage();
+      refreshNav();
+    }
+
+    function clearCartPage() {
+      Store.clearCart();
+      Components.showToast('Cart cleared', 'info');
+      renderCartPage();
+      refreshNav();
+    }
+
+    function applyCartCoupon() {
+      const input = document.getElementById('coupon-input');
+      const error = document.getElementById('coupon-error');
+      if (!input || !input.value.trim()) return;
+
+      const result = Store.applyCoupon(input.value.trim());
+      if (result.valid) {
+        Components.showToast(`Coupon "${result.coupon.code}" applied!`, 'success');
+        renderCartPage();
+      } else {
+        if (error) {
+          error.textContent = result.message;
+          error.style.display = 'block';
+        }
+        Components.showToast(result.message, 'error');
+      }
+    }
+
+    function removeCouponFromCart() {
+      Store.removeCoupon();
+      Components.showToast('Coupon removed', 'info');
+      renderCartPage();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXORA — Account">
+  <title>Account — NEXORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-weight='bold'>N</text></svg>">
+</head>
+<body>
+  <div class="page">
+    <div id="nav-container"></div>
+    <main class="page__content">
+      <div class="account-page">
+        <div class="container" id="account-content">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </main>
+    <div id="footer-container"></div>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', renderAccountPage);
+
+    function renderAccountPage() {
+      const container = document.getElementById('account-content');
+      const user = Store.getUser();
+
+      if (!user) {
+        renderAuthForms(container);
+      } else {
+        renderDashboard(container, user);
+      }
+    }
+
+    function renderAuthForms(container) {
+      container.innerHTML = `
+        <div class="auth-card reveal">
+          <div class="tabs" id="auth-tabs">
+            <button class="tab active" onclick="switchAuthTab('login')">Sign In</button>
+            <button class="tab" onclick="switchAuthTab('register')">Create Account</button>
+          </div>
+
+          <!-- Login Form -->
+          <div class="tab-content active" id="tab-login" style="padding-top:var(--space-8);">
+            <form onsubmit="handleLogin(event)">
+              <div class="form-group">
+                <label class="form-label" for="login-email">Email</label>
+                <input type="email" class="form-input" id="login-email" placeholder="you@example.com" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="login-pass">Password</label>
+                <input type="password" class="form-input" id="login-pass" placeholder="Enter password" required minlength="4">
+              </div>
+              <label class="form-checkbox" style="margin-bottom:var(--space-6);">
+                <input type="checkbox" checked>
+                <span class="form-checkbox__label">Remember me</span>
+              </label>
+              <button type="submit" class="btn btn--primary btn--full btn-ripple">Sign In</button>
+              <p style="text-align:center; margin-top:var(--space-4); font-size:var(--text-sm); color:var(--color-text-tertiary);">
+                <a href="#" style="text-decoration:underline;">Forgot password?</a>
+              </p>
+            </form>
+          </div>
+
+          <!-- Register Form -->
+          <div class="tab-content" id="tab-register" style="padding-top:var(--space-8);">
+            <form onsubmit="handleRegister(event)">
+              <div class="form-group">
+                <label class="form-label" for="reg-name">Full Name</label>
+                <input type="text" class="form-input" id="reg-name" placeholder="John Doe" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-email">Email</label>
+                <input type="email" class="form-input" id="reg-email" placeholder="you@example.com" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-pass">Password</label>
+                <input type="password" class="form-input" id="reg-pass" placeholder="Create password" required minlength="4">
+              </div>
+              <label class="form-checkbox" style="margin-bottom:var(--space-6);">
+                <input type="checkbox" required>
+                <span class="form-checkbox__label">I agree to the Terms & Privacy Policy</span>
+              </label>
+              <button type="submit" class="btn btn--primary btn--full btn-ripple">Create Account</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDashboard(container, user) {
+      const orders = Store.getOrders();
+      const wishlistCount = Store.getWishlistCount();
+
+      container.innerHTML = `
+        <div style="max-width:800px; margin:0 auto;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--space-8); flex-wrap:wrap; gap:var(--space-4);">
+            <div>
+              <h1 style="font-family:var(--font-display); font-size:var(--text-3xl); font-weight:var(--weight-bold);">Welcome back, ${user.name.split(' ')[0]}</h1>
+              <p style="color:var(--color-text-secondary); margin-top:var(--space-1);">${user.email}</p>
+            </div>
+            <button class="btn btn--ghost" onclick="handleLogout()">Sign Out</button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-6" style="gap:var(--space-6); margin-bottom:var(--space-10);">
+            <a href="orders.html" class="bg-white border rounded-lg" style="padding:var(--space-6); text-align:center; text-decoration:none; transition:all var(--duration-base) var(--ease-smooth);">
+              <div style="font-size:var(--text-3xl); font-weight:var(--weight-bold); margin-bottom:var(--space-2);">${orders.length}</div>
+              <div style="font-size:var(--text-sm); color:var(--color-text-secondary); text-transform:uppercase; letter-spacing:var(--tracking-wider);">Orders</div>
+            </a>
+            <a href="wishlist.html" class="bg-white border rounded-lg" style="padding:var(--space-6); text-align:center; text-decoration:none; transition:all var(--duration-base) var(--ease-smooth);">
+              <div style="font-size:var(--text-3xl); font-weight:var(--weight-bold); margin-bottom:var(--space-2);">${wishlistCount}</div>
+              <div style="font-size:var(--text-sm); color:var(--color-text-secondary); text-transform:uppercase; letter-spacing:var(--tracking-wider);">Wishlist</div>
+            </a>
+            <div class="bg-white border rounded-lg" style="padding:var(--space-6); text-align:center;">
+              <div style="font-size:var(--text-3xl); font-weight:var(--weight-bold); margin-bottom:var(--space-2);">${Store.getAddresses().length}</div>
+              <div style="font-size:var(--text-sm); color:var(--color-text-secondary); text-transform:uppercase; letter-spacing:var(--tracking-wider);">Addresses</div>
+            </div>
+          </div>
+
+          ${orders.length > 0 ? `
+          <div style="margin-bottom:var(--space-10);">
+            <h2 style="font-size:var(--text-xl); font-weight:var(--weight-semibold); margin-bottom:var(--space-4);">Recent Orders</h2>
+            ${orders.slice(0, 3).map(order => `
+              <div class="order-card" style="margin-bottom:var(--space-3);">
+                <div class="order-card__header">
+                  <span class="order-card__id">#${order.id}</span>
+                  <span class="order-card__date">${Utils.formatDateShort(order.createdAt)}</span>
+                  <span class="order-card__status order-card__status--${order.status}">${order.status}</span>
+                  <span style="font-weight:var(--weight-semibold);">${Utils.formatPrice(order.total)}</span>
+                </div>
+              </div>
+            `).join('')}
+            <a href="orders.html" class="btn btn--ghost" style="margin-top:var(--space-4);">View All Orders →</a>
+          </div>
+          ` : ''}
+
+          <div>
+            <h2 style="font-size:var(--text-xl); font-weight:var(--weight-semibold); margin-bottom:var(--space-4);">Account Details</h2>
+            <div class="bg-white border rounded-lg" style="padding:var(--space-6);">
+              <div class="form-group">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-input" value="${user.name}" readonly>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" value="${user.email}" readonly>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Member Since</label>
+                <input type="text" class="form-input" value="${Utils.formatDate(user.joinedAt)}" readonly>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchAuthTab(tab) {
+      document.querySelectorAll('#auth-tabs .tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      if (tab === 'login') {
+        document.querySelector('#auth-tabs .tab:first-child').classList.add('active');
+        document.getElementById('tab-login').classList.add('active');
+      } else {
+        document.querySelector('#auth-tabs .tab:last-child').classList.add('active');
+        document.getElementById('tab-register').classList.add('active');
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const pass = document.getElementById('login-pass').value;
+      Store.login(email, pass);
+      Components.showToast('Welcome back!', 'success');
+      renderAccountPage();
+      refreshNav();
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value;
+      const email = document.getElementById('reg-email').value;
+      const pass = document.getElementById('reg-pass').value;
+      Store.register(name, email, pass);
+      Components.showToast('Account created successfully!', 'success');
+      renderAccountPage();
+      refreshNav();
+    }
+
+    function handleLogout() {
+      Store.logout();
+      Components.showToast('Signed out successfully', 'info');
+      renderAccountPage();
+      refreshNav();
+    }
+  </script>
+</body>
+</html>

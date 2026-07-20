@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXORA — Premium lifestyle streetwear in India, inspired by Japanese minimalism. Shop curated luxury collections of sneakers, jackets, tops, and bags.">
+  <meta name="keywords" content="NEXORA India, premium streetwear India, Japanese minimalism fashion, luxury sneakers India, streetwear jackets, bags">
+  <meta name="author" content="NEXORA India">
+  <meta property="og:title" content="NEXORA — Define Your Edge | Premium Streetwear India">
+  <meta property="og:description" content="Premium lifestyle streetwear in India inspired by Japanese minimalism.">
+  <meta property="og:type" content="website">
+  <title>NEXORA — Define Your Edge | Premium Streetwear India</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-weight='bold'>N</text></svg>">
+</head>
+<body>
+  <!-- Preloader Screen -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__content">
+      <div class="preloader__logo">NEXORA</div>
+      <div class="preloader__progress-bar">
+        <div class="preloader__progress" id="preloader-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page">
+    <!-- Navigation -->
+    <div id="nav-container"></div>
+
+    <!-- Main Content -->
+    <main class="page__content">
+
+      <!-- ============================================
+           HERO SECTION
+           ============================================ -->
+      <section class="hero" id="hero">
+        <div class="container">
+          <div class="hero__grid">
+            <div class="hero__content">
+              <div class="hero__eyebrow reveal">AW26 Collection</div>
+              <h1 class="hero__title reveal">Define<br>Your Edge</h1>
+              <p class="hero__description reveal">Premium streetwear rooted in Japanese minimalism. Crafted for those who move with purpose and dress with intention.</p>
+              <div class="hero__actions reveal">
+                <a href="shop.html" class="btn btn--primary btn--lg btn-ripple">Explore Collection</a>
+                <a href="shop.html?tag=new" class="btn btn--secondary btn--lg">New Arrivals</a>
+              </div>
+            </div>
+            <div class="hero__product-viewer reveal" id="hero-viewer">
+              <div class="viewer-3d" id="interactive-3d">
+                <div class="viewer-3d__card" id="viewer-card">
+                  <div class="viewer-3d__shadow"></div>
+                  <img src="images/products/sneakers-white.png" alt="NEXORA Kaze Sneaker 3D" id="viewer-img">
+                </div>
+                <div class="viewer-3d__badge">Interactive 3D View</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero__scroll-indicator">
+          <span>Scroll</span>
+          <div class="hero__scroll-line"></div>
+        </div>
+      </section>
+
+      <!-- ============================================
+           NEW ARRIVALS
+           ============================================ -->
+      <section class="section" id="new-arrivals">
+        <div class="container">
+          <div class="section__header reveal">
+            <div class="section__eyebrow">Just Dropped</div>
+            <h2 class="section__title">New Arrivals</h2>
+            <p class="section__subtitle">The latest additions to our curated collection. Designed for the modern individual.</p>
+          </div>
+          <div class="grid grid-cols-4 gap-6" id="new-arrivals-grid" style="gap: var(--space-6);">
+            <!-- Products injected by JS -->
+          </div>
+          <div class="section__actions reveal">
+            <a href="shop.html?tag=new" class="btn btn--secondary">View All New Arrivals</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+           PROMOTIONAL BANNER
+           ============================================ -->
+      <section class="promo-banner section" id="promo-banner">
+        <div class="container-full">
+          <div class="promo-banner__inner reveal">
+            <div class="promo-banner__image">
+              <img src="images/banners/promo-banner.png" alt="NEXORA seasonal campaign" loading="lazy">
+            </div>
+            <div class="promo-banner__content">
+              <div class="promo-banner__eyebrow">Limited Edition</div>
+              <h2 class="promo-banner__title">The Art of<br>Less Is More</h2>
+              <p class="promo-banner__description">Our most refined collection yet. Each piece is a study in restraint — where every stitch, seam, and silhouette serves a purpose.</p>
+              <a href="shop.html" class="btn btn--primary btn-ripple">Shop the Edit</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+           FEATURED COLLECTIONS
+           ============================================ -->
+      <section class="section" id="collections">
+        <div class="container">
+          <div class="section__header reveal">
+            <div class="section__eyebrow">Curated</div>
+            <h2 class="section__title">Shop by Category</h2>
+            <p class="section__subtitle">Explore our thoughtfully organized collections.</p>
+          </div>
+          <div class="grid grid-cols-3 gap-6" id="collections-grid" style="gap: var(--space-6);">
+            <!-- Collections injected by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+           LIFESTYLE EDITORIAL SPLIT
+           ============================================ -->
+      <section class="section" style="background: var(--color-bg-warm); overflow: hidden; padding: var(--space-20) 0;" id="lifestyle-split">
+        <div class="container">
+          <div class="grid grid-cols-2 gap-12 items-center md:grid-cols-1">
+            <div class="reveal-left">
+              <img src="images/banners/promo-banner.png" alt="NEXORA lifestyle precision" style="width:100%; height:auto; border-radius:var(--radius-sm); object-fit:cover; aspect-ratio:4/3; filter:grayscale(100%); box-shadow: var(--shadow-lg);">
+            </div>
+            <div class="reveal-right" style="padding-left: var(--space-6);">
+              <div class="section__eyebrow" style="text-align:left; margin-bottom:var(--space-2);">Designed for Everyday Motion</div>
+              <h2 style="font-family:var(--font-display); font-size:var(--text-4xl); font-weight:var(--weight-bold); line-height:var(--leading-tight); color:var(--color-text); margin-bottom:var(--space-4);">
+                Minimal Outside.<br>Maximum Performance.
+              </h2>
+              <p style="color:var(--color-text-secondary); font-size:var(--text-base); line-height:var(--leading-relaxed); margin-bottom:var(--space-6);">
+                Every piece is constructed to serve a dual purpose — blending the clean aesthetic of Japanese streetwear with robust technical materials. Created for high-performance city movement.
+              </p>
+              <a href="shop.html" class="btn btn--secondary btn-ripple">Explore Technicals</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+           FEATURED PRODUCTS
+           ============================================ -->
+      <section class="section" style="background: var(--color-white);" id="featured">
+        <div class="container">
+          <div class="section__header reveal">
+            <div class="section__eyebrow">Editor's Pick</div>
+            <h2 class="section__title">Featured Products</h2>
+            <p class="section__subtitle">Handpicked essentials that define the NEXORA aesthetic.</p>
+          </div>
+          <div class="grid grid-cols-4 gap-6" id="featured-grid" style="gap: var(--space-6);">
+            <!-- Products injected by JS -->
+          </div>
+          <div class="section__actions reveal">
+            <a href="shop.html" class="btn btn--secondary">Shop All Products</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================
+           BRAND STORY STRIP
+           ============================================ -->
+      <section class="section" style="background: var(--color-accent); color: var(--color-white); text-align: center;" id="brand-strip">
+        <div class="container" style="max-width: 700px;">
+          <div class="reveal">
+            <div class="section__eyebrow" style="color: rgba(255,255,255,0.5);">Our Philosophy</div>
+            <h2 class="section__title" style="color: var(--color-white); font-family: var(--font-display);">
+              "Design is not just what it looks like. Design is how it works."
+            </h2>
+            <p style="color: rgba(255,255,255,0.65); font-size: var(--text-base); line-height: var(--leading-relaxed); margin-top: var(--space-4);">
+              Every NEXORA piece embodies the Japanese concept of <em>kanso</em> — simplicity that eliminates the unnecessary, leaving only what matters.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    // ---- Homepage Initialization ----
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // New Arrivals Grid
+      const newArrivalsGrid = document.getElementById('new-arrivals-grid');
+      if (newArrivalsGrid) {
+        const arrivals = PRODUCTS.filter(p => p.tags.includes('new') || p.tags.includes('featured')).slice(0, 8);
+        newArrivalsGrid.innerHTML = arrivals.map((p, i) => Components.renderProductCard(p, { index: i })).join('');
+        observeNewElements(newArrivalsGrid);
+      }
+
+      // Collections Grid
+      const collectionsGrid = document.getElementById('collections-grid');
+      if (collectionsGrid) {
+        collectionsGrid.innerHTML = COLLECTIONS.map((c, i) => Components.renderCollectionCard(c, i)).join('');
+        observeNewElements(collectionsGrid);
+      }
+
+      // Featured Products Grid
+      const featuredGrid = document.getElementById('featured-grid');
+      if (featuredGrid) {
+        const featured = PRODUCTS.filter(p => p.tags.includes('featured') || p.rating >= 4.7).slice(0, 4);
+        featuredGrid.innerHTML = featured.map((p, i) => Components.renderProductCard(p, { index: i })).join('');
+        observeNewElements(featuredGrid);
+      }
+    });
+  </script>
+</body>
+</html>

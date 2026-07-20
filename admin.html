@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXORA — Admin Panel">
+  <title>Admin — NEXORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-weight='bold'>N</text></svg>">
+</head>
+<body>
+  <div class="admin">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="admin-sidebar__logo">NEXORA</div>
+      <div class="admin-sidebar__label">Admin Panel</div>
+      <nav class="admin-nav">
+        <button class="admin-nav__item active" onclick="switchSection('dashboard', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </button>
+        <button class="admin-nav__item" onclick="switchSection('products', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          Products
+        </button>
+        <button class="admin-nav__item" onclick="switchSection('orders', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Orders
+        </button>
+        <button class="admin-nav__item" onclick="switchSection('customers', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Customers
+        </button>
+        <button class="admin-nav__item" onclick="switchSection('coupons', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          Coupons
+        </button>
+        <button class="admin-nav__item" onclick="switchSection('inventory', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+          Inventory
+        </button>
+        <div class="admin-nav__divider"></div>
+        <a href="index.html" class="admin-nav__item" style="margin-top:auto;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Back to Store
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <!-- Mobile toggle -->
+      <button class="btn btn--icon" onclick="document.getElementById('admin-sidebar').classList.toggle('open')" style="display:none; margin-bottom:var(--space-4);" id="admin-mobile-toggle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <!-- Dashboard -->
+      <div class="admin-section active" id="section-dashboard">
+        <div class="admin-header">
+          <div>
+            <h1 class="admin-header__title">Dashboard</h1>
+            <p class="admin-header__subtitle">Welcome back. Here's your store overview.</p>
+          </div>
+          <span class="text-sm text-secondary" id="admin-date"></span>
+        </div>
+
+        <div class="stats-grid" id="stats-grid"></div>
+
+        <div style="display:grid; grid-template-columns:2fr 1fr; gap:var(--space-6);">
+          <div class="admin-table-wrap">
+            <div class="admin-table-header">
+              <span class="admin-table-header__title">Revenue (Last 7 Days)</span>
+            </div>
+            <div style="padding:var(--space-6);">
+              <div class="bar-chart" id="revenue-chart" style="margin-bottom:var(--space-8);"></div>
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <div class="admin-table-header">
+              <span class="admin-table-header__title">Top Products</span>
+            </div>
+            <div style="padding:var(--space-4);" id="top-products"></div>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap" style="margin-top:var(--space-6);">
+          <div class="admin-table-header">
+            <span class="admin-table-header__title">Recent Orders</span>
+            <button class="btn btn--ghost btn--sm" onclick="switchSection('orders', document.querySelector('[onclick*=orders]'))">View All</button>
+          </div>
+          <table class="admin-table" id="recent-orders-table">
+            <thead>
+              <tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Date</th></tr>
+            </thead>
+            <tbody id="recent-orders-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Products -->
+      <div class="admin-section" id="section-products">
+        <div class="admin-header">
+          <div>
+            <h1 class="admin-header__title">Products</h1>
+            <p class="admin-header__subtitle">Manage your product catalog</p>
+          </div>
+          <button class="btn btn--primary btn--sm">+ Add Product</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Rating</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="products-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Orders -->
+      <div class="admin-section" id="section-orders">
+        <div class="admin-header">
+          <div>
+            <h1 class="admin-header__title">Orders</h1>
+            <p class="admin-header__subtitle">Track and manage customer orders</p>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="orders-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Customers -->
+      <div class="admin-section" id="section-customers">
+        <div class="admin-header">
+          <div>
+            <h1 class="admin-header__title">Customers</h1>
+            <p class="admin-header__subtitle">Customer management</p>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Orders</th><th>Total Spent</th><th>Joined</th></tr>
+            </thead>
+            <tbody id="customers-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Coupons -->
+      <div class="admin-section" id="section-coupons">
+        <div class="admin-header">
+          <div>
+            <h1 class="admin-header__title">Coupons</h1>
+            <p class="admin-header__subtitle">Manage discount codes</p>
+          </div>
+          <button class="btn btn--primary btn--sm">+ Create Coupon</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Code</th><th>Discount</th><th>Type</th><th>Min Order</th><th>Description</th><th>Status</th></tr>
+            </thead>
+            <tbody id="coupons-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Inventory -->
+      <div class="admin-section" id="section-inventory">
+        <div class="admin-header">
+          <div>
+            <h1 class="admin-header__title">Inventory</h1>
+            <p class="admin-header__subtitle">Stock levels and alerts</p>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Product</th><th>SKU</th><th>Stock</th><th>Status</th><th>Last Updated</th></tr>
+            </thead>
+            <tbody id="inventory-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDashboard();
+      renderProductsTable();
+      renderOrdersTable();
+      renderCustomersTable();
+      renderCouponsTable();
+      renderInventoryTable();
+
+      document.getElementById('admin-date').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+
+      // Show mobile toggle on small screens
+      if (window.innerWidth <= 1024) {
+        document.getElementById('admin-mobile-toggle').style.display = 'flex';
+      }
+    });
+
+    function switchSection(section, btn) {
+      document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.admin-nav__item').forEach(n => n.classList.remove('active'));
+      document.getElementById(`section-${section}`).classList.add('active');
+      if (btn) btn.classList.add('active');
+      // Close mobile sidebar
+      document.getElementById('admin-sidebar').classList.remove('open');
+    }
+
+    function renderDashboard() {
+      const orders = Store.getOrders();
+      const totalRevenue = orders.reduce((sum, o) => sum + o.total, 0);
+      const totalProducts = PRODUCTS.length;
+      const totalOrders = orders.length;
+      const avgOrderValue = totalOrders > 0 ? totalRevenue / totalOrders : 0;
+
+      document.getElementById('stats-grid').innerHTML = `
+        <div class="stat-card">
+          <div class="stat-card__label">Total Revenue</div>
+          <div class="stat-card__value">${Utils.formatPrice(totalRevenue)}</div>
+          <div class="stat-card__change stat-card__change--up">↑ 12.5% from last month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">Total Orders</div>
+          <div class="stat-card__value">${totalOrders}</div>
+          <div class="stat-card__change stat-card__change--up">↑ 8.3% from last month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">Avg. Order Value</div>
+          <div class="stat-card__value">${Utils.formatPrice(avgOrderValue)}</div>
+          <div class="stat-card__change stat-card__change--up">↑ 3.1% from last month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">Products</div>
+          <div class="stat-card__value">${totalProducts}</div>
+          <div class="stat-card__change" style="color:var(--color-text-tertiary);">Active catalog</div>
+        </div>
+      `;
+
+      // Revenue chart
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const values = [124000, 189000, 98000, 234000, 167000, 312000, 278000];
+      const max = Math.max(...values);
+      document.getElementById('revenue-chart').innerHTML = values.map((v, i) => `
+        <div class="bar-chart__bar" style="height:${(v / max) * 100}%;">
+          <span class="bar-chart__value">₹${(v/1000).toFixed(0)}k</span>
+          <span class="bar-chart__label">${days[i]}</span>
+        </div>
+      `).join('');
+
+      // Top products
+      const sorted = [...PRODUCTS].sort((a, b) => b.reviewCount - a.reviewCount).slice(0, 5);
+      document.getElementById('top-products').innerHTML = sorted.map((p, i) => `
+        <div style="display:flex; align-items:center; gap:12px; padding:8px 0; ${i < sorted.length - 1 ? 'border-bottom:1px solid var(--color-border-light);' : ''}">
+          <span style="font-size:var(--text-xs); color:var(--color-text-tertiary); width:16px;">${i + 1}</span>
+          <img src="${p.images[0]}" style="width:36px; height:36px; object-fit:cover; border-radius:4px; background:var(--color-bg);">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:var(--text-sm); font-weight:var(--weight-medium); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${p.name}</div>
+          </div>
+          <span style="font-size:var(--text-sm); font-weight:var(--weight-semibold);">${Utils.formatPrice(p.price)}</span>
+        </div>
+      `).join('');
+
+      // Recent orders
+      const recentOrders = orders.slice(0, 5);
+      document.getElementById('recent-orders-body').innerHTML = recentOrders.length === 0 ?
+        '<tr><td colspan="6" style="text-align:center; padding:var(--space-8); color:var(--color-text-tertiary);">No orders yet</td></tr>' :
+        recentOrders.map(o => `
+          <tr>
+            <td><strong>#${o.id}</strong></td>
+            <td>${o.shippingInfo?.name || o.shippingInfo?.firstName || 'Guest'}</td>
+            <td>${o.items.length} items</td>
+            <td><strong>${Utils.formatPrice(o.total)}</strong></td>
+            <td><span class="admin-status admin-status--active">${o.status}</span></td>
+            <td>${Utils.formatDateShort(o.createdAt)}</td>
+          </tr>
+        `).join('');
+    }
+
+    // Products list
+    function renderProductsTable() {
+      document.getElementById('products-table-body').innerHTML = PRODUCTS.map(p => `
+        <tr>
+          <td>
+            <div class="admin-table__product">
+              <img class="admin-table__product-img" src="${p.images[0]}" alt="${p.name}">
+              <span>${p.name}</span>
+            </div>
+          </td>
+          <td>${p.category}</td>
+          <td>${Utils.formatPrice(p.price)}</td>
+          <td>${p.stock}</td>
+          <td>${p.rating} ★</td>
+          <td><span class="admin-status ${p.stock > 20 ? 'admin-status--active' : p.stock > 0 ? 'admin-status--low' : 'admin-status--inactive'}">${p.stock > 20 ? 'In Stock' : p.stock > 0 ? 'Low Stock' : 'Out of Stock'}</span></td>
+          <td>
+            <div class="admin-table__actions">
+              <button class="admin-table__action" title="Edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+              <button class="admin-table__action admin-table__action--danger" title="Delete"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Orders list
+    function renderOrdersTable() {
+      const orders = Store.getOrders();
+      document.getElementById('orders-table-body').innerHTML = orders.length === 0 ?
+        '<tr><td colspan="7" style="text-align:center; padding:var(--space-8); color:var(--color-text-tertiary);">No orders yet. Place an order from the store to see it here.</td></tr>' :
+        orders.map(o => `
+          <tr>
+            <td><strong>#${o.id}</strong></td>
+            <td>${o.shippingInfo?.name || o.shippingInfo?.firstName || 'Guest'}</td>
+            <td>${o.items.length}</td>
+            <td><strong>${Utils.formatPrice(o.total)}</strong></td>
+            <td><span class="admin-status admin-status--active">${o.status}</span></td>
+            <td>${Utils.formatDateShort(o.createdAt)}</td>
+            <td>
+              <div class="admin-table__actions">
+                <button class="admin-table__action" title="View" onclick="downloadInvoice('${o.id}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+    }
+
+    // Helper to view invoice in Admin
+    function downloadInvoice(orderId) {
+      const order = Store.getOrderById(orderId);
+      if (order) {
+        Utils.downloadTaxInvoice(order);
+      }
+    }
+
+    // Customers list
+    function renderCustomersTable() {
+      const user = Store.getUser();
+      const orders = Store.getOrders();
+      const totalSpent = orders.reduce((sum, o) => sum + o.total, 0);
+
+      document.getElementById('customers-table-body').innerHTML = user ? `
+        <tr>
+          <td><strong>${user.name}</strong></td>
+          <td>${user.email}</td>
+          <td>${orders.length}</td>
+          <td>${Utils.formatPrice(totalSpent)}</td>
+          <td>${Utils.formatDateShort(user.joinedAt)}</td>
+        </tr>
+      ` : '<tr><td colspan="5" style="text-align:center; padding:var(--space-8); color:var(--color-text-tertiary);">No customers yet</td></tr>';
+    }
+
+    // Coupons list
+    function renderCouponsTable() {
+      document.getElementById('coupons-table-body').innerHTML = COUPONS.map(c => `
+        <tr>
+          <td><strong>${c.code}</strong></td>
+          <td>${c.type === 'percent' ? c.discount + '%' : c.type === 'fixed' ? '₹' + c.discount : 'Free Shipping'}</td>
+          <td style="text-transform:capitalize;">${c.type}</td>
+          <td>${c.minOrder > 0 ? Utils.formatPrice(c.minOrder) : 'None'}</td>
+          <td>${c.description}</td>
+          <td><span class="admin-status admin-status--active">Active</span></td>
+        </tr>
+      `).join('');
+    }
+
+    // Inventory list
+    function renderInventoryTable() {
+      document.getElementById('inventory-table-body').innerHTML = PRODUCTS.map(p => `
+        <tr>
+          <td>
+            <div class="admin-table__product">
+              <img class="admin-table__product-img" src="${p.images[0]}" alt="${p.name}">
+              <span>${p.name}</span>
+            </div>
+          </td>
+          <td style="font-family:monospace;">${p.id.toUpperCase()}</td>
+          <td><strong>${p.stock}</strong> units</td>
+          <td><span class="admin-status ${p.stock > 20 ? 'admin-status--active' : p.stock > 0 ? 'admin-status--low' : 'admin-status--inactive'}">${p.stock > 20 ? 'In Stock' : p.stock > 0 ? 'Low Stock' : 'Out of Stock'}</span></td>
+          <td>Just now</td>
+        </tr>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
